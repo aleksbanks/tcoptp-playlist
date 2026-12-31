@@ -113,7 +113,7 @@ export default function Sleeve({ album, content }: SleeveProps) {
   const turnClassName = isSideAVisible ? styles.turningToA : styles.turningToB;
 
   return (
-    <main className={`${styles.stage} ${bookletFont.variable} ${noteFont.variable} ${scriptFont.variable} ${isTurning ? turnClassName : ""}`} data-theme={content.theme}>
+    <main className={`${styles.stage} ${bookletFont.variable} ${noteFont.variable} ${scriptFont.variable} ${isTurning ? turnClassName : ""}`} data-theme={content.theme} data-side={visibleSide}>
       {isIntroPlaying && <SleeveOpening cover={album.cover} onEnd={endIntro} />}
       <RecordButton visibleSide={visibleSide} isHidden={isIntroPlaying} onFlip={handleFlip} />
       <div className={styles.insert} onAnimationEnd={handleTurnEnd}>

@@ -40,6 +40,75 @@
   --booklet-paper: #efe6d4;
 }
 
+/*
+ * Colour behind the sleeve, seen when the page is pulled past its edge and under the browser bars.
+ * It matches the bottom of the open side. --canvas-top covers the top edge where the two differ.
+ */
+:global(html):has(.stage[data-theme="quadrophenia"]) {
+  --canvas: #dcddd9;
+}
+
+:global(html):has(.stage[data-theme="hunky-dory"]) {
+  --canvas: #c4a37a;
+}
+
+:global(html):has(.stage[data-theme="hunky-dory"][data-side="A"]) {
+  --canvas-top: #ead9c4;
+}
+
+:global(html):has(.stage[data-theme="diamond-dogs"]) {
+  --canvas: #1a1613;
+}
+
+:global(html):has(.stage[data-theme="heroes"]) {
+  --canvas: #000;
+}
+
+:global(html):has(.stage[data-theme="night-at-the-opera"]) {
+  --canvas: #f3eee4;
+}
+
+:global(html):has(.stage[data-theme="abbey-road"]) {
+  --canvas: #9a7356;
+  --canvas-top: #b08968;
+}
+
+:global(html):has(.stage[data-theme="abbey-road"][data-side="B"]) {
+  --canvas: #e7e1d6;
+  --canvas-top: #e7e1d6;
+}
+
+:global(html):has(.stage[data-theme="day-at-the-races"]) {
+  --canvas: #111;
+}
+
+:global(html):has(.stage[data-theme="whos-next"]) {
+  --canvas: #c5c6c1;
+}
+
+:global(html):has(.stage[data-theme="whos-next"][data-side="B"]) {
+  --canvas: #2f3133;
+}
+
+:global(html):has(.stage[data-theme="freewheelin"]) {
+  --canvas: #efe6d4;
+}
+
+:global(html):has(.stage[data-theme="freewheelin"][data-side="B"]) {
+  --canvas: #e7dcc8;
+}
+
+.stage:not(.turningToA, .turningToB)::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  height: 100vh;
+  background: var(--canvas-top, transparent);
+  pointer-events: none;
+}
+
 .face[hidden] {
   display: none;
 }

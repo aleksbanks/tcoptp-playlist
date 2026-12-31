@@ -23,14 +23,15 @@
 html {
   /* A permanent scrollbar keeps the page width stable while a sleeve turns. */
   overflow-y: scroll;
-  background: var(--paper);
+  /* Album pages set --canvas, so overscroll and the browser bars match the open side. */
+  background: var(--canvas, var(--paper));
   scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
   color: var(--ink);
-  background: var(--paper);
+  background: var(--canvas, var(--paper));
   font-family: var(--sans);
   font-size: 16px;
 }

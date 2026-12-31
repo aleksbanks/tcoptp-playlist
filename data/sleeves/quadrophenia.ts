@@ -110,7 +110,6 @@ export const quadropheniaSleeve: SleeveContent = {
   ],
   quote: {
     lines: ["“What sort of blue?”", "“A very specific kind.”"],
-    sourceLabel: "From the poster",
     note: "Dialogue from The Cadence of Part-Time Poets, chapter 92, “Blue”.",
   },
   sideBPhotographs: {

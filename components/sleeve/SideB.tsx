@@ -87,7 +87,7 @@ export default function SideB({ album, content, headingRef, onFlip }: SideBProps
         front={<p className={styles.question}>{question}</p>}
       >
         <p className={styles.answer}>{answer}</p>
-        <p className={styles.source}>{quote.sourceLabel}. {quote.note}</p>
+        <p className={styles.source}>{quote.note}</p>
       </TurningPhotograph>
 
       <footer className={styles.footer}>

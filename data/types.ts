@@ -78,7 +78,6 @@ export type SleeveTheme =
 
 export type LiteraryQuote = {
   lines: string[];
-  sourceLabel: string;
   note: string;
 };
 
