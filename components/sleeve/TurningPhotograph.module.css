@@ -1,0 +1,65 @@
+.frame {
+  margin: 18px 0 0;
+  padding: 10px;
+  background: #fff;
+}
+
+.isTilted {
+  rotate: -1.5deg;
+}
+
+.button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  perspective: 1400px;
+  cursor: pointer;
+}
+
+.card {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 500ms var(--paper-easing);
+}
+
+.isTurned {
+  transform: rotateY(180deg);
+}
+
+.front,
+.reverse {
+  grid-area: 1 / 1;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.front {
+  position: relative;
+}
+
+.front img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.reverse {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding: 28px 22px;
+  background: #f3f0e8;
+  transform: rotateY(180deg);
+}
+
+.frame figcaption {
+  padding: 8px 2px 0;
+  font: 0.75rem / 1.35 var(--sans);
+}
+
+.frame figcaption span {
+  color: var(--caption-muted);
+}

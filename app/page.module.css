@@ -1,0 +1,143 @@
+.poster {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 44px 24px 56px;
+}
+
+.header {
+  text-align: center;
+}
+
+.header p {
+  margin: 0;
+}
+
+.eyebrow {
+  color: var(--graphite);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.header h1 {
+  margin: 14px 0 10px;
+  font: 700 clamp(2.9rem, 13vw, 3.6rem) / 0.92 var(--serif);
+  font-variant-caps: small-caps;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.header .credit {
+  font: italic 500 1.15rem / 1.2 var(--serif);
+  text-wrap: balance;
+}
+
+/* Keeps "Part-Time" from breaking at its hyphen. */
+.credit span {
+  white-space: nowrap;
+}
+
+.collection {
+  display: grid;
+  gap: 44px;
+  margin: 36px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.record {
+  display: block;
+  text-decoration: none;
+}
+
+.record img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 12px;
+}
+
+.record h2 {
+  margin: 3px 0 4px;
+  font: 700 1.75rem / 1 var(--serif);
+  letter-spacing: -0.02em;
+}
+
+.metadata {
+  display: block;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.quotes {
+  display: grid;
+  gap: 26px;
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--dust);
+}
+
+.quotes blockquote {
+  margin: 0;
+  font: italic 500 1.3rem / 1.25 var(--serif);
+}
+
+.quotes p {
+  margin: 0;
+}
+
+@media (hover: hover) {
+  .record:hover h2 {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.16em;
+  }
+}
+
+/* From here on the page takes the proportions of the 12 x 18 poster. */
+@media (min-width: 640px) {
+  .poster {
+    padding: 40px min(5%, 52px) 64px;
+  }
+
+  .header h1 {
+    margin: 12px 0 6px;
+    font-size: clamp(3.2rem, 8.6vw, 5.6rem);
+  }
+
+  .header .credit {
+    font-size: clamp(1.15rem, 2.4vw, 1.5rem);
+  }
+
+  .collection,
+  .quotes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 8%;
+  }
+
+  .collection {
+    row-gap: clamp(36px, 6vw, 60px);
+    margin-top: 32px;
+  }
+
+  /* As on the poster, the longest title runs into the gutter instead of wrapping. */
+  .record h2 {
+    font-size: clamp(1rem, 2.6vw, 1.65rem);
+    white-space: nowrap;
+  }
+
+  .metadata {
+    font-size: clamp(0.68rem, 1.5vw, 0.85rem);
+  }
+
+  .quotes {
+    margin-top: 32px;
+    padding-top: 20px;
+  }
+
+  .quotes blockquote {
+    font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+  }
+}

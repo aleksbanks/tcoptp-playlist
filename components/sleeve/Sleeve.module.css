@@ -1,0 +1,119 @@
+.stage {
+  --page-margin: clamp(20px, 5vw, 72px);
+  --booklet-paper: #dcddd9;
+  /* Slow at both ends, so the page lifts and lands softly. */
+  --turn-easing: cubic-bezier(0.45, 0.05, 0.35, 1);
+  --turn-duration: 800ms;
+
+  position: relative;
+}
+
+.stage[data-theme="hunky-dory"] {
+  --booklet-paper: #ead9c4;
+}
+
+.stage[data-theme="diamond-dogs"] {
+  --booklet-paper: #1a1613;
+}
+
+.stage[data-theme="heroes"] {
+  --booklet-paper: #000;
+}
+
+.stage[data-theme="night-at-the-opera"] {
+  --booklet-paper: #f3eee4;
+}
+
+.stage[data-theme="abbey-road"] {
+  --booklet-paper: #c4b49a;
+}
+
+.stage[data-theme="day-at-the-races"] {
+  --booklet-paper: #111;
+}
+
+.stage[data-theme="whos-next"] {
+  --booklet-paper: #8d9398;
+}
+
+.stage[data-theme="freewheelin"] {
+  --booklet-paper: #efe6d4;
+}
+
+.face[hidden] {
+  display: none;
+}
+
+/* While turning, the insert is exactly one screen and each face is a window onto its page. */
+.turningToA,
+.turningToB {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--ink);
+  perspective: 1800px;
+}
+
+:is(.turningToA, .turningToB) .insert {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  animation: turn-over var(--turn-duration) var(--turn-easing) both;
+}
+
+:is(.turningToA, .turningToB) .face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+:is(.turningToA, .turningToB) .faceB {
+  transform: rotateY(180deg);
+}
+
+.turningToA .insert {
+  animation-name: turn-back;
+}
+
+/* A soft shadow crosses the paper in the direction of the turn. */
+:is(.turningToA, .turningToB)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgb(20 20 19 / 45%), transparent);
+  pointer-events: none;
+  animation: shadow-cross var(--turn-duration) linear both;
+}
+
+.turningToA::after {
+  animation-direction: reverse;
+}
+
+@keyframes turn-over {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(180deg);
+  }
+}
+
+@keyframes turn-back {
+  from {
+    transform: rotateY(180deg);
+  }
+  to {
+    transform: rotateY(0deg);
+  }
+}
+
+@keyframes shadow-cross {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}

@@ -1,0 +1,285 @@
+.wrap {
+  --corner: 30px;
+  --paper-light: #faf4e6;
+  --paper-mid: #f1e7d2;
+  --paper-dark: #e6d8bd;
+  --ease: cubic-bezier(0.22, 0.7, 0.2, 1);
+  --fold-ease: cubic-bezier(0.45, 0.05, 0.25, 1);
+  --crease:
+    linear-gradient(
+      90deg,
+      transparent calc(62% - 40px),
+      rgb(120 90 52 / 6%) 62%,
+      rgb(120 90 52 / 9%) 62%,
+      rgb(255 252 244 / 35%) calc(62% + 1px),
+      transparent calc(62% + 40px)
+    ),
+    linear-gradient(90deg, rgb(255 252 244 / 30%), transparent 12%, transparent 86%, rgb(110 80 46 / 10%));
+
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 330px);
+  margin: 18px 0 26px;
+  color: #2a2620;
+  rotate: -1.4deg;
+  transition:
+    rotate 900ms var(--fold-ease),
+    translate 240ms var(--ease);
+}
+
+.isOpen {
+  rotate: -0.5deg;
+}
+
+/* The shadow follows the outline of the paper as it unfolds. */
+.sheet {
+  position: relative;
+  text-shadow: 0 1px 0 rgb(255 252 244 / 60%);
+  filter:
+    drop-shadow(0 1px 1px rgb(52 36 20 / 32%))
+    drop-shadow(3px 6px 6px rgb(52 36 20 / 20%))
+    drop-shadow(8px 16px 14px rgb(52 36 20 / 26%));
+}
+
+/* The outer fold stays on top while the rest of the sheet swings out from behind it. */
+.face {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  padding: 24px 24px 24px 22px;
+}
+
+.face::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    var(--crease),
+    radial-gradient(120% 140% at 15% 0%, rgb(255 253 248 / 85%), transparent 60%),
+    linear-gradient(180deg, var(--paper-light), var(--paper-mid) 60%, var(--paper-dark));
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--corner)) 0,
+    100% var(--corner),
+    100% 100%,
+    0 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgb(255 253 248 / 90%),
+    inset 1px 0 0 rgb(255 253 248 / 70%),
+    inset -1px 0 0 rgb(140 108 70 / 25%),
+    inset 0 -2px 0 rgb(140 108 70 / 22%);
+}
+
+/* The rest of the sheet, folded underneath and peeking out below. */
+.underFold {
+  position: absolute;
+  inset: 40px 4px -6px 3px;
+  z-index: -2;
+  background: linear-gradient(180deg, #e3d4b7, #d6c4a3 88%, #c6b18c);
+  box-shadow:
+    inset 0 -1px 0 rgb(255 250 240 / 30%),
+    -2px 4px 0 -1px #c2ae8a;
+  rotate: 0.8deg;
+  transform-origin: left top;
+  transition:
+    translate 300ms 600ms var(--ease),
+    opacity 200ms 600ms linear;
+}
+
+.isOpen .underFold {
+  translate: 0 -14px;
+  opacity: 0;
+  transition:
+    translate 250ms var(--ease),
+    opacity 200ms 80ms linear;
+}
+
+/* Turned-up corner that invites a press. */
+.corner {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: var(--corner);
+  height: var(--corner);
+  filter: drop-shadow(-2px 3px 2.5px rgb(70 50 28 / 36%));
+}
+
+.corner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(45deg, #fffbf2 0%, #f0e4cc 26%, #d2bf9c 50%);
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
+  border-bottom-left-radius: 3px;
+}
+
+.kicker {
+  margin: 0 0 10px;
+  color: #5e4a38;
+  font: 0.68rem / 1.2 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0;
+  font: 0.95rem / 1.4 var(--mono);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* Makes room on the page in step with the unfolding paper. */
+.inside {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 700ms 250ms var(--fold-ease);
+}
+
+.isOpen .inside {
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 850ms 200ms var(--fold-ease);
+}
+
+.track {
+  min-height: 0;
+  perspective: 1100px;
+  perspective-origin: 50% 0;
+  visibility: hidden;
+  transition: visibility 0s 950ms;
+}
+
+.isOpen .track {
+  visibility: visible;
+  transition: none;
+}
+
+/* Each fold turns on the crease along its top edge. */
+.panel {
+  transform: rotateX(-178deg);
+  transform-origin: 50% 0;
+  transform-style: preserve-3d;
+  transition: transform 700ms 250ms var(--fold-ease);
+}
+
+.isOpen .panel {
+  transform: rotateX(0deg);
+  transition: transform 800ms var(--fold-ease);
+}
+
+/* The second fold opens the other way, like a letter folded in three. */
+.panel .panel {
+  transform: rotateX(178deg);
+  transition: transform 600ms var(--fold-ease);
+}
+
+.isOpen .panel .panel {
+  transform: rotateX(0deg);
+  transition: transform 750ms 350ms var(--fold-ease);
+}
+
+.fold {
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.lines {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 14px;
+  min-height: 64px;
+  padding: 16px 22px;
+  font: 0.88rem / 1.45 var(--mono);
+  background:
+    var(--crease),
+    linear-gradient(180deg, rgb(96 70 40 / 32%) 0, rgb(255 252 244 / 80%) 1px, rgb(255 252 244 / 50%) 4px, transparent 30px),
+    linear-gradient(180deg, var(--paper-light), var(--paper-mid) 60%, var(--paper-dark));
+  box-shadow:
+    inset 1px 0 0 rgb(255 253 248 / 70%),
+    inset -1px 0 0 rgb(140 108 70 / 25%);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+/* The lower fold leans the opposite way, so the light falls on it differently. */
+.panel .panel .lines {
+  padding-bottom: 22px;
+  background:
+    var(--crease),
+    linear-gradient(180deg, rgb(96 70 40 / 28%) 0, rgb(96 70 40 / 12%) 1px, transparent 32px),
+    linear-gradient(180deg, var(--paper-dark), var(--paper-mid) 45%, var(--paper-light));
+  box-shadow:
+    inset 1px 0 0 rgb(255 253 248 / 70%),
+    inset -1px 0 0 rgb(140 108 70 / 25%),
+    inset 0 -2px 0 rgb(140 108 70 / 22%);
+}
+
+/* Shade on the paper while it is turned away from the light. */
+.lines::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(96 68 36 / 32%), rgb(96 68 36 / 14%));
+  transition: opacity 500ms 300ms linear;
+}
+
+.panel .panel .lines::after {
+  transition: opacity 500ms linear;
+}
+
+.isOpen .lines::after {
+  opacity: 0;
+  transition: opacity 600ms 250ms ease-out;
+}
+
+.isOpen .panel .panel .lines::after {
+  transition: opacity 600ms 550ms ease-out;
+}
+
+.lines p {
+  margin: 0;
+}
+
+.back {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #e9dcc2, #d8c6a5);
+  transform: rotateX(180deg);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.toggle {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.wrap:active {
+  translate: 0 1px;
+}
+
+@media (hover: hover) {
+  .wrap:hover {
+    translate: 0 -3px;
+  }
+
+  .wrap:active {
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wrap,
+  .wrap *,
+  .wrap *::after {
+    transition-delay: 0s !important;
+  }
+}

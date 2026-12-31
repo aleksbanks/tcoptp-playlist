@@ -1,0 +1,135 @@
+.page {
+  --side-serif: var(--font-cormorant-garamond), Georgia, serif;
+  --caption-muted: #6d655c;
+  --ink: #1c1814;
+  --paper: #f3eee4;
+  --rule: #1c1814;
+
+  overflow: hidden;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--sans);
+}
+
+.dark {
+  --caption-muted: #b8a878;
+  --ink: #f0e2b8;
+  --paper: #111;
+  --rule: #c6a45a;
+}
+
+.frame {
+  margin: 12px;
+  padding: 8px 16px 0;
+  border: 1px solid var(--rule);
+  outline: 3px solid var(--rule);
+  outline-offset: 4px;
+}
+
+.header {
+  padding: 8px 8px 20px;
+  text-align: center;
+}
+
+.artist {
+  margin: 12px 0 0;
+  font: 400 clamp(2.4rem, 10vw, 4.2rem) / 0.9 var(--font-script), cursive;
+}
+
+.header h1 {
+  margin: 4px 0 10px;
+  font: 400 clamp(2rem, 8vw, 3.4rem) / 1 var(--font-script), cursive;
+  outline: none;
+}
+
+.meta {
+  margin: 0;
+  font: 0.68rem / 1.3 var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sides {
+  display: grid;
+  gap: 20px 28px;
+  padding: 8px 8px 24px;
+}
+
+.sides h2 {
+  margin: 0 0 8px;
+  font: 400 1.5rem / 1 var(--font-script), cursive;
+}
+
+.sides ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sides li {
+  padding: 3px 0;
+  font: 400 1.35rem / 1.2 var(--font-script), cursive;
+}
+
+.history,
+.credits,
+.footer {
+  padding: 0 8px;
+}
+
+.history p {
+  max-width: 38rem;
+  margin: 0 auto 12px;
+  font: 0.92rem / 1.45 var(--sans);
+}
+
+.fact {
+  font-style: italic;
+}
+
+.portraits {
+  margin: 20px 0;
+}
+
+.portraits img {
+  width: 100%;
+  height: auto;
+}
+
+.credits {
+  margin: 8px 0 20px;
+  font: 0.78rem / 1.35 var(--sans);
+}
+
+.credits dl {
+  margin: 0;
+}
+
+.credits div {
+  display: grid;
+  grid-template-columns: minmax(7rem, 12rem) 1fr;
+  gap: 8px;
+  padding: 5px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.credits dd {
+  margin: 0;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font: 0.82rem / 1.3 var(--sans);
+}
+
+.dark :global(button) {
+  color: inherit;
+}
+
+@media (min-width: 720px) {
+  .sides {
+    grid-template-columns: 1fr 1fr;
+  }
+}

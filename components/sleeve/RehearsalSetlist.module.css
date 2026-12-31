@@ -1,0 +1,183 @@
+.setlist {
+  width: min(100%, 340px);
+  margin-top: 28px;
+}
+
+.hint {
+  margin: 0 0 12px;
+  color: #9eb6c8;
+  font: 0.72rem / 1.3 var(--sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.sheet {
+  padding: 24px 22px 22px;
+  color: #1a1a18;
+  background: #f7f6f2;
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 55%),
+    2px 8px 16px rgb(0 0 0 / 28%);
+  rotate: 0.6deg;
+}
+
+.header {
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+.title {
+  margin: 0 0 6px;
+  font: 2.3rem / 0.9 var(--font-note), cursive;
+}
+
+.credit {
+  margin: 0;
+  font: 1.1rem / 1.2 var(--font-note), cursive;
+}
+
+.side {
+  margin-top: 16px;
+}
+
+.sideLabel {
+  margin: 0 0 4px;
+  font: 1.05rem / 1.2 var(--font-note), cursive;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.songs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.unlisted {
+  padding-block: 6px;
+  border-block: 1px dashed rgb(26 26 24 / 28%);
+}
+
+.song,
+.marked {
+  font: 1.3rem / 1.25 var(--font-note), cursive;
+}
+
+.song {
+  padding-block: 3px;
+  color: rgb(26 26 24 / 62%);
+}
+
+.marked {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 40px;
+  padding: 4px 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.marked:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* A slightly uneven red-pen stroke under the song. */
+.markedLabel {
+  padding-bottom: 2px;
+  background: linear-gradient(var(--accent), var(--accent)) 0 100% / 100% 2px no-repeat;
+}
+
+.isSelected .markedLabel {
+  color: var(--accent);
+}
+
+.chapterMark {
+  flex: none;
+  padding: 1px 9px 2px;
+  border: 1.5px solid var(--accent);
+  border-radius: 55% 45% 50% 50% / 60% 55% 45% 40%;
+  color: var(--accent);
+  font-size: 1.05rem;
+  line-height: 1.15;
+  white-space: nowrap;
+  rotate: -4deg;
+  transition:
+    background-color 200ms var(--paper-easing),
+    color 200ms var(--paper-easing);
+}
+
+.isSelected .chapterMark {
+  color: #f7f6f2;
+  background: var(--accent);
+}
+
+@media (hover: hover) {
+  .marked:hover .chapterMark {
+    color: #f7f6f2;
+    background: var(--accent);
+  }
+}
+
+.note {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 520ms cubic-bezier(0.22, 0.7, 0.2, 1);
+}
+
+.note.isOpen {
+  grid-template-rows: 1fr;
+}
+
+.noteInner {
+  min-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 240ms var(--paper-easing);
+}
+
+.note.isOpen .noteInner {
+  opacity: 1;
+  transition: opacity 420ms 90ms var(--paper-easing);
+}
+
+.noteBody {
+  margin: 6px 0 12px 2px;
+  padding: 2px 4px 6px 14px;
+  border-left: 2px solid var(--accent);
+}
+
+.layer {
+  margin: 0;
+  color: #4d6373;
+  font: 0.7rem / 1.3 var(--sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.chapterTitle {
+  margin: 4px 0 6px;
+  font: 500 1.2rem / 1.15 var(--sans);
+}
+
+.scene {
+  margin: 0 0 8px;
+  font: 1.1rem / 1.35 var(--serif);
+}
+
+.read {
+  display: inline-block;
+  padding-block: 4px;
+  color: inherit;
+  font: 0.85rem / 1.3 var(--sans);
+}
+
+.read:focus-visible {
+  outline-offset: 0;
+}

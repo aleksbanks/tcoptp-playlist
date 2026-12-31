@@ -1,0 +1,29 @@
+.stack {
+  position: relative;
+  margin-top: 12px;
+  padding-bottom: 8px;
+}
+
+.print {
+  position: relative;
+  z-index: 1;
+  padding: 7px 7px 9px;
+  background: #fffdf8;
+  rotate: -1.3deg;
+  filter:
+    drop-shadow(0 1px 0 rgb(255 252 246 / 70%))
+    drop-shadow(1px 2px 1px rgb(58 40 24 / 16%))
+    drop-shadow(2px 7px 10px rgb(50 34 20 / 18%));
+}
+
+.sheet {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 286px);
+  margin: -40px 0 0 auto;
+  rotate: 3.2deg;
+}
+
+.sheet > div {
+  margin-top: 0;
+}

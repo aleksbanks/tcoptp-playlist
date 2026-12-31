@@ -1,0 +1,28 @@
+.flipButton {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 20px;
+  width: 100%;
+  padding: 18px 0 40px;
+  border: 0;
+  border-top: 5px solid currentColor;
+  color: inherit;
+  background: none;
+  font: 0.8rem / 1.3 var(--sans);
+  text-align: left;
+  cursor: pointer;
+}
+
+.label {
+  font: 1.7rem / 1.1 var(--side-serif);
+}
+
+@media (hover: hover) {
+  .flipButton:hover .label {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.16em;
+  }
+}

@@ -1,0 +1,107 @@
+.page {
+  --side-serif: var(--font-cormorant-garamond), Georgia, serif;
+  --caption-muted: #8a8a8a;
+
+  min-height: 100svh;
+  overflow: hidden;
+  color: #ececec;
+  background: #000;
+  font-family: var(--sans);
+}
+
+.header {
+  padding: 12px var(--page-margin) 20px;
+  text-align: center;
+}
+
+.header h1 {
+  margin: 18px 0 6px;
+  font: 500 0.78rem / 1.3 var(--sans);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  outline: none;
+}
+
+.quoted {
+  letter-spacing: 0.22em;
+}
+
+.meta {
+  margin: 0;
+  font: 0.62rem / 1.4 var(--sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.sheet {
+  display: grid;
+  gap: 0;
+  padding: 0 clamp(16px, 4vw, 48px) 24px;
+}
+
+.song {
+  padding: 14px 0 16px;
+  border-top: 1px solid rgb(236 236 236 / 82%);
+}
+
+.song h2 {
+  margin: 0 0 10px;
+  font: 400 1.02rem / 1.2 var(--side-serif);
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 22px;
+  max-width: 42rem;
+  margin: 0 auto;
+}
+
+.columns p {
+  margin: 0;
+  font: 0.62rem / 1.45 var(--sans);
+  letter-spacing: 0.01em;
+}
+
+.credits {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 8px var(--page-margin) 20px;
+  font: 0.62rem / 1.5 var(--sans);
+  letter-spacing: 0.03em;
+  text-align: center;
+  opacity: 0.78;
+}
+
+.credits p {
+  margin: 0;
+}
+
+.footer {
+  padding-inline: var(--page-margin);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font: 0.78rem / 1.3 var(--sans);
+}
+
+.footer :global(button) {
+  color: inherit;
+}
+
+@media (min-width: 880px) {
+  .sheet {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 48px;
+  }
+
+  .song:nth-child(odd) {
+    padding-right: 12px;
+  }
+}

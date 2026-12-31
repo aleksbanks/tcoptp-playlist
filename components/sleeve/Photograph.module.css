@@ -1,0 +1,18 @@
+.photograph {
+  margin: 0;
+}
+
+.photograph img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.photograph figcaption {
+  padding-top: 8px;
+  font: 0.75rem / 1.35 var(--sans);
+}
+
+.photograph span {
+  color: var(--caption-muted);
+}

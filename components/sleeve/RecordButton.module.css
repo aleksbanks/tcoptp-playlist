@@ -1,0 +1,58 @@
+.button {
+  position: fixed;
+  z-index: 20;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  box-shadow: 0 0 0 1px rgb(242 237 227 / 55%);
+  perspective: 260px;
+  cursor: pointer;
+}
+
+.button[hidden] {
+  display: none;
+}
+
+.record {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform var(--turn-duration) var(--turn-easing);
+}
+
+.isTurned {
+  transform: rotateY(180deg);
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.back {
+  transform: rotateY(180deg);
+}
+
+/* 1.8 s per turn is 33 1/3 rpm. Paused rather than removed, so the record stops where it is. */
+.face svg {
+  animation: spin 1800ms linear infinite paused;
+}
+
+@media (hover: hover) {
+  .button:hover svg {
+    animation-play-state: running;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

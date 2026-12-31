@@ -1,0 +1,34 @@
+.record {
+  display: block;
+  width: 52px;
+  height: 52px;
+}
+
+/* The light edge keeps the record visible on the dark background during a turn. */
+.vinyl {
+  fill: #1a1a19;
+  stroke: #85857f;
+  stroke-width: 0.8;
+}
+
+.groove {
+  fill: none;
+  stroke: #45453f;
+  stroke-width: 0.5;
+}
+
+.shine {
+  fill: #fff;
+  opacity: 0.16;
+}
+
+.label {
+  fill: var(--accent);
+}
+
+.letter {
+  fill: var(--paper);
+  font: 600 13px var(--sans);
+  text-anchor: middle;
+  dominant-baseline: central;
+}

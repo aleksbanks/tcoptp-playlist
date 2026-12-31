@@ -1,0 +1,74 @@
+/* Design tokens shared by the whole collection */
+:root {
+  --paper: #f2ede3;
+  --paper-shade: #d9d3c8;
+  --paper-edge: #b8b1a5;
+  --ink: #24221e;
+  --graphite: #6d685f;
+  --dust: #b5ada0;
+  --accent: #8a322b;
+
+  --serif: var(--font-cormorant-garamond), Georgia, serif;
+  --sans: var(--font-dm-sans), Arial, sans-serif;
+  --mono: var(--font-courier-prime), "Courier New", monospace;
+
+  --page-width: 1120px;
+  --paper-easing: cubic-bezier(0.2, 0.75, 0.22, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  /* A permanent scrollbar keeps the page width stable while a sleeve turns. */
+  overflow-y: scroll;
+  background: var(--paper);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--sans);
+  font-size: 16px;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.22em;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:is(a, button):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

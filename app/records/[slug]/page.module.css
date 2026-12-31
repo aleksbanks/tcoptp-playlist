@@ -1,0 +1,28 @@
+.page {
+  min-height: 100vh;
+  padding: 10vh 7vw;
+  background: var(--paper);
+}
+
+.page h1 {
+  max-width: 1000px;
+  margin: 14vh 0 20px;
+  font: 600 clamp(4rem, 15vw, 10rem) / 0.72 var(--serif);
+  letter-spacing: -0.06em;
+}
+
+.eyebrow {
+  font: 0.72rem var(--mono);
+  text-transform: uppercase;
+}
+
+.text {
+  max-width: 680px;
+  font: 500 1.25rem / 1.35 var(--serif);
+}
+
+.rule {
+  height: 5px;
+  margin: 34px 0;
+  background: var(--ink);
+}

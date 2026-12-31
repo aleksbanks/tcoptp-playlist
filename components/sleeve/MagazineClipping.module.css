@@ -1,0 +1,133 @@
+.clipping {
+  display: block;
+  width: min(100%, 320px);
+  margin: 18px 0 4px;
+  padding: 6px 4px 10px;
+  border: 0;
+  background: none;
+  rotate: -2.4deg;
+  perspective: 1200px;
+  cursor: pointer;
+  filter:
+    drop-shadow(0 1px 0 rgb(255 244 220 / 18%))
+    drop-shadow(2px 3px 2px rgb(0 0 0 / 35%))
+    drop-shadow(6px 12px 16px rgb(0 0 0 / 38%));
+}
+
+.clipping:focus-visible {
+  outline: 2px solid #efe8dc;
+  outline-offset: 4px;
+}
+
+.card {
+  display: grid;
+  min-height: 204px;
+  transform-style: preserve-3d;
+  transition: transform 500ms var(--paper-easing);
+}
+
+.isTurned {
+  transform: rotateY(180deg);
+}
+
+.front,
+.reverse {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 18px 16px;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  clip-path: polygon(
+    1% 6%,
+    7% 1%,
+    16% 4%,
+    28% 0,
+    41% 3%,
+    55% 1%,
+    69% 5%,
+    82% 1%,
+    93% 4%,
+    100% 2%,
+    98% 12%,
+    100% 24%,
+    97% 37%,
+    100% 51%,
+    98% 66%,
+    100% 79%,
+    97% 91%,
+    100% 98%,
+    88% 96%,
+    74% 100%,
+    59% 97%,
+    44% 100%,
+    29% 96%,
+    15% 99%,
+    4% 95%,
+    0 88%,
+    3% 73%,
+    0 59%,
+    2% 44%,
+    0 29%,
+    3% 16%
+  );
+}
+
+.front {
+  gap: 8px;
+  color: #1c1612;
+  background:
+    linear-gradient(180deg, rgb(255 250 236 / 42%), transparent 34%),
+    repeating-linear-gradient(0deg, rgb(90 68 40 / 3.5%) 0 1px, transparent 1px 3px),
+    #efe3c6;
+}
+
+.reverse {
+  justify-content: center;
+  gap: 10px;
+  color: #243e78;
+  background:
+    linear-gradient(180deg, rgb(255 252 244 / 50%), transparent 36%),
+    #f4ecda;
+  padding: 20px 16px 16px;
+  font: 1.16rem / 1.36 var(--font-note), cursive;
+  transform: rotateY(180deg);
+}
+
+.kicker {
+  font: 0.68rem / 1.2 var(--sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.rule {
+  display: block;
+  height: 0;
+  border-top: 1px solid rgb(28 22 18 / 55%);
+  border-bottom: 1px solid rgb(28 22 18 / 18%);
+}
+
+.headline {
+  margin-top: 4px;
+  font: 700 clamp(1.9rem, 8vw, 2.35rem) / 0.88 var(--serif);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.subhead {
+  font: italic 1.15rem / 1.15 var(--serif);
+}
+
+.cue {
+  margin-top: auto;
+  font: 0.72rem / 1.3 var(--sans);
+  letter-spacing: 0.04em;
+}
+
+.reverse .cue {
+  margin-top: 8px;
+  color: #3a2c22;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+}

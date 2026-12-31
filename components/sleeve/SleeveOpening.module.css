@@ -1,0 +1,77 @@
+.opening {
+  --cover-size: min(78vw, 62svh);
+
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--ink);
+  pointer-events: none;
+  animation: reveal-page 1300ms linear both;
+}
+
+/* Set before the first paint by the script in <head>. */
+:global(html[data-sleeve-intro="skip"]) .opening {
+  display: none;
+}
+
+.cover,
+.insert {
+  grid-area: 1 / 1;
+  width: var(--cover-size);
+  height: var(--cover-size);
+}
+
+.cover {
+  z-index: 1;
+  animation: cover-leave 1300ms both;
+}
+
+.insert {
+  background: var(--booklet-paper);
+  animation: insert-grow 1300ms both;
+}
+
+@keyframes cover-leave {
+  0%,
+  19% {
+    transform: none;
+    animation-timing-function: var(--paper-easing);
+  }
+  50% {
+    transform: translateX(-14%);
+    animation-timing-function: ease-in;
+  }
+  85%,
+  100% {
+    transform: translateX(-190%);
+  }
+}
+
+@keyframes insert-grow {
+  0%,
+  19% {
+    transform: none;
+    animation-timing-function: var(--paper-easing);
+  }
+  50% {
+    transform: translateX(10%);
+    animation-timing-function: ease-in-out;
+  }
+  88%,
+  100% {
+    transform: scale(6);
+  }
+}
+
+@keyframes reveal-page {
+  0%,
+  88% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}

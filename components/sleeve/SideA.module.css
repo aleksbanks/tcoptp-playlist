@@ -1,0 +1,229 @@
+.booklet {
+  --side-serif: var(--font-booklet), Baskerville, "Times New Roman", serif;
+  --caption-muted: #5b5c59;
+
+  overflow: hidden;
+  color: #1d1d1c;
+  background: var(--booklet-paper);
+  font-family: var(--side-serif);
+}
+
+/* Page one: the paper is the sky above the terrace. */
+.opening {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding: 12px var(--page-margin) 0;
+}
+
+.opening h1 {
+  margin: 9svh 0 auto;
+  font: 400 clamp(1.85rem, 8.4vw, 3.5rem) / 1 var(--side-serif);
+  letter-spacing: -0.035em;
+  text-align: center;
+  text-transform: uppercase;
+  outline: none;
+}
+
+.openingPhotograph {
+  margin: 0 calc(var(--page-margin) * -1);
+}
+
+.openingPhotograph img {
+  height: 62svh;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+/* Page two: one unbroken block of prose. */
+.text {
+  display: grid;
+  gap: 40px;
+  padding: 56px var(--page-margin) 72px;
+}
+
+.history {
+  font-size: 1.0625rem;
+  line-height: 1.36;
+  hyphens: auto;
+}
+
+.history p {
+  margin: 0;
+  text-indent: 1.4em;
+}
+
+.history p:first-child {
+  text-indent: 0;
+}
+
+.history p:first-child::first-letter {
+  float: left;
+  padding: 0.05em 0.07em 0 0;
+  font-size: 4.1em;
+  line-height: 0.76;
+}
+
+.credits {
+  padding-top: 14px;
+  border-top: 5px solid currentColor;
+  font: 0.8125rem / 1.4 var(--sans);
+}
+
+.release {
+  margin: 0 0 18px;
+}
+
+.credits dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 20px;
+  margin: 0;
+}
+
+.credits dt {
+  color: var(--caption-muted);
+}
+
+.credits dd {
+  margin: 0;
+}
+
+/* Runs off the right edge of the page. */
+.middlePhotograph {
+  margin-left: 14vw;
+}
+
+/* Lyric page of the booklet: narrow columns and boxed side numbers. */
+.records {
+  padding: 72px var(--page-margin) 80px;
+}
+
+.record {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid currentColor;
+}
+
+.record + .record {
+  margin-top: 36px;
+}
+
+.record h2 {
+  grid-column: 1 / -1;
+  margin: 10px 0 18px;
+  font: italic 400 1.0625rem / 1.2 var(--side-serif);
+}
+
+.side {
+  padding-right: 14px;
+}
+
+.side + .side {
+  padding: 0 0 0 14px;
+  border-left: 1px solid currentColor;
+}
+
+.side h3 {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin: 0 0 16px;
+  border: 1px solid currentColor;
+  font: 400 1rem / 1 var(--side-serif);
+  font-variant-numeric: lining-nums;
+}
+
+.side ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.side li {
+  margin-bottom: 14px;
+  font-size: 1rem;
+  line-height: 1.2;
+  font-variant-numeric: lining-nums;
+  text-transform: uppercase;
+}
+
+.side small {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.875rem;
+  text-transform: none;
+}
+
+.footer {
+  padding: 40px var(--page-margin) 0;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 18px;
+  margin: 0;
+  font: 0.875rem / 1.4 var(--sans);
+}
+
+.links a {
+  padding: 12px 0;
+}
+
+.links:last-of-type {
+  margin-bottom: 36px;
+}
+
+@media (min-width: 800px) {
+  .opening h1 {
+    margin-block: 7svh 5svh;
+  }
+
+  /* Uncropped: the street continues below the first screen. */
+  .openingPhotograph img {
+    height: auto;
+  }
+
+  /* As on a gatefold: two columns of prose beside a narrow column of credits. */
+  .text {
+    grid-template-columns: minmax(0, 1fr) minmax(190px, 230px);
+    gap: clamp(36px, 5vw, 80px);
+    max-width: 1240px;
+    padding-block: 96px 112px;
+  }
+
+  .history {
+    columns: 2;
+    column-gap: 36px;
+  }
+
+  .credits dl {
+    grid-template-columns: 1fr;
+  }
+
+  .middlePhotograph {
+    margin-left: 34vw;
+  }
+
+  .records {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    max-width: 1240px;
+    padding-block: 104px 120px;
+  }
+
+  .record + .record {
+    margin-top: 0;
+  }
+
+  .closingPhotograph img {
+    height: 78svh;
+    object-fit: cover;
+    object-position: 50% 60%;
+  }
+}
